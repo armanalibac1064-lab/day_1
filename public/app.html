@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLACK PAPA WhatsApp Web</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%2300a884'/%3E%3Ctext x='50' y='66' font-size='48' text-anchor='middle'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="app-body">
+
+  <!-- ===== টপবার ===== -->
+  <header class="topbar">
+    <div class="rgb-strip"></div>
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <span class="crown">👑</span>
+        <div class="brand-txt">
+          <span class="t1">BLACK PAPA</span>
+          <span class="t2">WhatsApp Web</span>
+        </div>
+      </div>
+
+      <div class="conn-pill" id="connPill">
+        <span class="dot" id="connDot"></span>
+        <span id="connText">কানেক্ট হচ্ছে…</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="tb-btn" id="rgbBtn" title="RGB লাইটিং অন/অফ">💡 RGB</button>
+        <button class="tb-btn" id="linkBtn" title="ডিভাইস লিংক (QR/পেয়ারিং কোড)">🔗 লিংক ডিভাইস</button>
+        <button class="tb-btn" id="adminBtn" title="অ্যাডমিন প্যানেল">⚙️ অ্যাডমিন</button>
+        <button class="tb-btn danger" id="logoutBtn" title="লগআউট">⏻</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== মূল লেআউট ===== -->
+  <main class="wa-shell">
+    <!-- সাইডবার: চ্যাট লিস্ট -->
+    <aside class="sidebar" id="sidebar">
+      <div class="side-head">
+        <div class="me-chip">
+          <div class="avatar me-avatar">BP</div>
+          <div class="me-meta">
+            <span class="me-name">BLACK PAPA</span>
+            <span class="me-role">👑 অ্যাডমিন</span>
+          </div>
+        </div>
+        <div class="search-wrap">
+          <span class="search-ico">🔍</span>
+          <input type="text" id="searchInput" placeholder="চ্যাট খুঁজুন বা নতুন চ্যাট শুরু করুন">
+        </div>
+      </div>
+      <div class="chat-list" id="chatList"></div>
+      <div class="side-foot">
+        <span id="footStat">— চ্যাট</span>
+      </div>
+    </aside>
+
+    <!-- চ্যাট পেন -->
+    <section class="chat-pane" id="chatPane">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-glow"></div>
+        <div class="empty-ico">💬</div>
+        <h2>BLACK PAPA WhatsApp Web</h2>
+        <p>বাম দিক থেকে একটি চ্যাট সিলেক্ট করুন</p>
+        <p class="hint">🔒 এন্ড-টু-এন্ড এনক্রিপ্টেড — আপনার ফোনের মতোই নিরাপদ</p>
+      </div>
+
+      <div class="chat-view" id="chatView" hidden>
+        <header class="chat-head" id="chatHead">
+          <button class="back-btn" id="backBtn">←</button>
+          <div class="avatar" id="chatAvatar">?</div>
+          <div class="chat-meta">
+            <span class="chat-name" id="chatName">…</span>
+            <span class="chat-presence" id="chatPresence">অনলাইন</span>
+          </div>
+        </header>
+
+        <div class="messages" id="messages"></div>
+
+        <footer class="composer">
+          <button class="cp-btn" id="emojiBtn" title="ইমোজি">😊</button>
+          <button class="cp-btn" id="attachBtn" title="ছবি পাঠান">📎</button>
+          <input type="file" id="fileInput" accept="image/*" hidden>
+          <div class="cp-input">
+            <textarea id="msgInput" rows="1" placeholder="একটি বার্তা লিখুন"></textarea>
+          </div>
+          <button class="send-btn" id="sendBtn" title="পাঠান">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M1.1 21.8 23 12 1.1 2.2l.01 7.6L17 12 1.1 14.2z"/>
+            </svg>
+          </button>
+          <div class="emoji-pop" id="emojiPop" hidden></div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== ডিভাইস লিংক মোডাল ===== -->
+  <div class="modal-back" id="pairModal" hidden>
+    <div class="modal glow-border">
+      <div class="modal-head">
+        <h3>📱 WhatsApp ডিভাইস লিংক করুন</h3>
+        <button class="modal-x" id="pairClose">✕</button>
+      </div>
+      <div class="tab-row">
+        <button class="tab active" data-tab="qr">QR স্ক্যান</button>
+        <button class="tab" data-tab="code">পেয়ারিং কোড</button>
+      </div>
+
+      <div class="tab-body" id="tab-qr">
+        <div class="qr-frame" id="qrFrame">
+          <div class="qr-scanline"></div>
+          <img id="qrImg" alt="QR কোড" draggable="false">
+          <div class="qr-wait" id="qrWait">QR তৈরি হচ্ছে…</div>
+        </div>
+        <ol class="steps">
+          <li>📱 ফোনে <b>WhatsApp</b> খুলুন</li>
+          <li>⚙️ <b>সেটিংস</b> → <b>লিংকড ডিভাইসেস</b></li>
+          <li>➕ <b>ডিভাইস লিঙ্ক করুন</b> চাপুন</li>
+          <li>📷 এই <b>QR কোড স্ক্যান</b> করুন</li>
+        </ol>
+      </div>
+
+      <div class="tab-body" id="tab-code" hidden>
+        <p class="code-hint">আপনার WhatsApp নম্বর দিন (কান্ট্রি কোড সহ, যেমন <b>8801XXXXXXXXX</b>) — তারপর ফোনে <b>লিংকড ডিভাইসেস → ডিভাইস লিঙ্ক করুন → “ফোন নম্বর দিয়ে লিঙ্ক করুন”</b> অপশনে এই কোডটি টাইপ করুন।</p>
+        <div class="phone-row">
+          <input type="tel" id="phoneInput" placeholder="8801XXXXXXXXX" maxlength="16">
+          <button class="btn-primary" id="genCodeBtn">কোড নিন</button>
+        </div>
+        <div class="code-display" id="codeDisplay" hidden>
+          <div class="big-code" id="bigCode">----‑----</div>
+          <button class="btn-ghost" id="copyCodeBtn">📋 কোড কপি করুন</button>
+        </div>
+      </div>
+
+      <div class="pair-status" id="pairStatus"></div>
+    </div>
+  </div>
+
+  <!-- ===== অ্যাডমিন প্যানেল মোডাল ===== -->
+  <div class="modal-back" id="adminModal" hidden>
+    <div class="modal glow-border">
+      <div class="modal-head">
+        <h3>👑 অ্যাডমিন প্যানেল</h3>
+        <button class="modal-x" id="adminClose">✕</button>
+      </div>
+      <div class="admin-body">
+        <div class="admin-card">
+          <div class="admin-row"><span>অ্যাডমিন</span><b>BLACK PAPA 👑</b></div>
+          <div class="admin-row"><span>লিংকড অ্যাকাউন্ট</span><b id="adName">—</b></div>
+          <div class="admin-row"><span>নম্বর</span><b id="adNumber">—</b></div>
+          <div class="admin-row"><span>স্ট্যাটাস</span><b id="adStatus">—</b></div>
+          <div class="admin-row"><span>মোট চ্যাট</span><b id="adChats">—</b></div>
+          <div class="admin-row"><span>সেভকৃত মেসেজ</span><b id="adMsgs">—</b></div>
+        </div>
+        <div class="admin-actions">
+          <button class="btn-primary" id="adRestart">🔄 কানেকশন রিস্টার্ট</button>
+          <button class="btn-danger" id="adWaLogout">⚠️ WhatsApp থেকে লগআউট</button>
+        </div>
+        <p class="warn-text">⚠️ সতর্কতা: QR বা পেয়ারিং কোড কাউকে দেখাবেন না — যে কেউ স্ক্যান করলে আপনার চ্যাট দেখতে পারবে।</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

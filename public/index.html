@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLACK PAPA — WhatsApp Web Login</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%2300a884'/%3E%3Ctext x='50' y='66' font-size='48' text-anchor='middle'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="login-body">
+
+  <div class="aurora">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+  <div class="grid-overlay"></div>
+
+  <main class="login-wrap">
+    <div class="login-card glow-border">
+      <div class="login-logo">
+        <div class="logo-badge">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor">
+            <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0 1 12 4zm-1 3v5.6l4.7 2.8.8-1.3-3.9-2.3V7h-1.6z"/>
+          </svg>
+        </div>
+        <h1 class="brand-title">BLACK&nbsp;PAPA</h1>
+        <p class="brand-sub">WhatsApp Web — অ্যাডমিন প্যানেল</p>
+      </div>
+
+      <form id="loginForm" autocomplete="off">
+        <div class="field">
+          <label>অ্যাডমিন ইউজারনেম</label>
+          <div class="input-wrap">
+            <span class="inp-ico">👑</span>
+            <input type="text" id="username" placeholder="BLACK PAPA" autocomplete="username">
+          </div>
+        </div>
+        <div class="field">
+          <label>পাসওয়ার্ড</label>
+          <div class="input-wrap">
+            <span class="inp-ico">🔒</span>
+            <input type="password" id="password" placeholder="আপনার পাসওয়ার্ড" autocomplete="current-password">
+            <button type="button" class="pw-toggle" id="pwToggle" title="দেখুন/লুকান">👁</button>
+          </div>
+        </div>
+
+        <div id="loginError" class="login-error" hidden></div>
+
+        <button type="submit" class="btn-login" id="loginBtn">
+          <span class="btn-shine"></span>
+          <span class="btn-label">লগইন করুন</span>
+        </button>
+      </form>
+
+      <div class="login-foot">
+        🔐 শুধুমাত্র অ্যাডমিন (<b>BLACK PAPA</b>) এই সাইটে ঢুকতে পারবেন।<br>
+        পাবলিক ইউজারদের প্রবেশাধিকার নেই।
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // আগে লগইন থাকলে সরাসরি অ্যাপে
+    fetch('/api/me').then(r => r.ok ? location.replace('/app.html') : null).catch(() => {});
+
+    const form = document.getElementById('loginForm');
+    const errBox = document.getElementById('loginError');
+    const btn = document.getElementById('loginBtn');
+    const pw = document.getElementById('password');
+    document.getElementById('pwToggle').onclick = () => {
+      pw.type = pw.type === 'password' ? 'text' : 'password';
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errBox.hidden = true;
+      btn.disabled = true;
+      btn.querySelector('.btn-label').textContent = 'চেক করা হচ্ছে…';
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('username').value,
+            password: pw.value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'লগইন ব্যর্থ হয়েছে');
+        location.replace('/app.html');
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.hidden = false;
+        btn.disabled = false;
+        btn.querySelector('.btn-label').textContent = 'লগইন করুন';
+      }
+    });
+  </script>
+</body>
+</html>

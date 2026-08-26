@@ -1,0 +1,19 @@
+{
+  "name": "blackpapa-whatsapp-web",
+  "version": "1.0.0",
+  "description": "BLACK PAPA WhatsApp Web — WhatsApp Web style site with QR / pairing-code device linking and admin-only access (unofficial, powered by Baileys)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=17"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.16",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1"
+  }
+}
